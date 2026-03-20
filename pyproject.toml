@@ -1,0 +1,40 @@
+[project]
+name = "lit-ocr"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.9",
+    "httpx>=0.28",
+    "python-dotenv>=1.0",
+    "pillow>=11",
+    "loguru>=0.7",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.7",
+    "ty>=0.0.24",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["paddle.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# FastAPI：File()/Form() 必须在参数默认值中调用
+"main.py" = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# paddle.py 为占位示例脚本，含非法语法，不参与检查
+[tool.ty.src]
+exclude = ["paddle.py"]
